@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<policy_rules>
+  <!-- High-Risk Keywords (Confidential/Restricted) -->
+  <keyword_rules>
+    <keyword value="salary" risk="high" description="Salary/compensation information"/>
+    <keyword value="financial" risk="high" description="Financial data"/>
+    <keyword value="password" risk="high" description="Password or credentials"/>
+    <keyword value="secret" risk="high" description="Secret/confidential marker"/>
+    <keyword value="proprietary" risk="high" description="Proprietary information"/>
+    <keyword value="patent" risk="high" description="Patent information"/>
+    <keyword value="contract" risk="medium" description="Contract documents"/>
+    <keyword value="invoice" risk="medium" description="Invoice/billing"/>
+    <keyword value="customer" risk="medium" description="Customer data"/>
+    <keyword value="employee" risk="medium" description="Employee information"/>
+  </keyword_rules>
+
+  <!-- File Extension-Based Risk Levels -->
+  <extension_rules>
+    <!-- Executables and Scripts (Very High Risk) -->
+    <extension value=".exe" risk="high" encryption="true" policy="RESTRICTED" description="Executable files"/>
+    <extension value=".dll" risk="high" encryption="true" policy="RESTRICTED" description="Dynamic library files"/>
+    <extension value=".bat" risk="high" encryption="true" policy="RESTRICTED" description="Batch scripts"/>
+    <extension value=".ps1" risk="high" encryption="true" policy="RESTRICTED" description="PowerShell scripts"/>
+    <extension value=".sh" risk="high" encryption="true" policy="RESTRICTED" description="Shell scripts"/>
+    <extension value=".msi" risk="high" encryption="true" policy="RESTRICTED" description="Windows installer"/>
+
+    <!-- Documents with Sensitive Data (High Risk) -->
+    <extension value=".docx" risk="high" encryption="true" policy="CONFIDENTIAL" description="Word documents"/>
+    <extension value=".xlsx" risk="high" encryption="true" policy="CONFIDENTIAL" description="Excel spreadsheets"/>
+    <extension value=".pptx" risk="high" encryption="true" policy="CONFIDENTIAL" description="PowerPoint presentations"/>
+    <extension value=".pdf" risk="medium" encryption="false" policy="CONFIDENTIAL" description="PDF documents"/>
+
+    <!-- Archives and Compressed (High Risk) -->
+    <extension value=".zip" risk="high" encryption="true" policy="CONFIDENTIAL" description="ZIP archive"/>
+    <extension value=".rar" risk="high" encryption="true" policy="CONFIDENTIAL" description="RAR archive"/>
+    <extension value=".7z" risk="high" encryption="true" policy="CONFIDENTIAL" description="7-Zip archive"/>
+
+    <!-- Database Files (Highest Risk) -->
+    <extension value=".db" risk="high" encryption="true" policy="RESTRICTED" description="Database file"/>
+    <extension value=".mdb" risk="high" encryption="true" policy="RESTRICTED" description="Access database"/>
+    <extension value=".sqlite" risk="high" encryption="true" policy="RESTRICTED" description="SQLite database"/>
+
+    <!-- Configuration Files (High Risk) -->
+    <extension value=".config" risk="high" encryption="true" policy="RESTRICTED" description="Configuration file"/>
+    <extension value=".ini" risk="high" encryption="true" policy="RESTRICTED" description="INI configuration"/>
+    <extension value=".json" risk="medium" encryption="false" policy="CONFIDENTIAL" description="JSON file"/>
+    <extension value=".xml" risk="medium" encryption="false" policy="CONFIDENTIAL" description="XML file"/>
+
+    <!-- Code Files (Medium Risk) -->
+    <extension value=".cpp" risk="medium" encryption="false" policy="INTERNAL" description="C++ source"/>
+    <extension value=".cs" risk="medium" encryption="false" policy="INTERNAL" description="C# source"/>
+    <extension value=".java" risk="medium" encryption="false" policy="INTERNAL" description="Java source"/>
+    <extension value=".py" risk="medium" encryption="false" policy="INTERNAL" description="Python source"/>
+
+    <!-- Media Files (Low Risk) -->
+    <extension value=".jpg" risk="low" encryption="false" policy="PUBLIC" description="JPEG image"/>
+    <extension value=".png" risk="low" encryption="false" policy="PUBLIC" description="PNG image"/>
+    <extension value=".mp4" risk="low" encryption="false" policy="PUBLIC" description="Video file"/>
+    <extension value=".txt" risk="low" encryption="false" policy="PUBLIC" description="Text file"/>
+
+    <!-- Default for unknown extensions (Low-Medium Risk) -->
+    <default_extension risk="medium" encryption="false" policy="INTERNAL" description="Unknown file type"/>
+  </extension_rules>
+
+  <!-- File Size Rules -->
+  <size_rules>
+    <!-- Files larger than 100MB are marked as internal minimum -->
+    <size_threshold mb="100" min_policy="INTERNAL" reason="Large file - standard handling"/>
+  </size_rules>
+
+  <!-- Sharing Context Rules (Applied after file analysis) -->
+  <sharing_rules>
+    <context scenario="external_sharing" risk_boost="high" policy_escalation="true" description="External sharing escalates policy"/>
+    <context scenario="internal_sharing" risk_reduction="medium" description="Internal sharing may reduce restrictions"/>
+    <context scenario="public_link" risk_boost="high" policy_escalation="true" encryption="required" description="Public sharing requires maximum security"/>
+  </sharing_rules>
+</policy_rules>

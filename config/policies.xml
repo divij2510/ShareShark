@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SecureShareAdvisor Security Policies Configuration
+  
+  This XML defines deterministic security policies applied after AI assessment.
+  Each policy maps file characteristics and sharing contexts to specific controls.
+  
+  Philosophy: AI provides advisory sensitivity scores, policies provide enforcement.
+-->
+<policies>
+    <!-- Policy for public documents -->
+    <policy>
+        <name>PublicDocuments</name>
+        <sensitivityThreshold>20</sensitivityThreshold>
+        <classification>PUBLIC</classification>
+        <allowExternalSharing>true</allowExternalSharing>
+        <requireEncryption>false</requireEncryption>
+        <enableReadOnly>false</enableReadOnly>
+        <defaultExpiryDays>-1</defaultExpiryDays>
+        <applicableExtensions>txt,pdf,html,json</applicableExtensions>
+        <description>Low sensitivity files safe for public consumption</description>
+    </policy>
+
+    <!-- Policy for internal documents -->
+    <policy>
+        <name>InternalDocuments</name>
+        <sensitivityThreshold>50</sensitivityThreshold>
+        <classification>INTERNAL</classification>
+        <allowExternalSharing>false</allowExternalSharing>
+        <requireEncryption>false</requireEncryption>
+        <enableReadOnly>true</enableReadOnly>
+        <defaultExpiryDays>30</defaultExpiryDays>
+        <applicableExtensions>docx,xlsx,pptx</applicableExtensions>
+        <description>Internal business documents - restrict to organization</description>
+    </policy>
+
+    <!-- Policy for confidential documents -->
+    <policy>
+        <name>ConfidentialDocuments</name>
+        <sensitivityThreshold>70</sensitivityThreshold>
+        <classification>CONFIDENTIAL</classification>
+        <allowExternalSharing>false</allowExternalSharing>
+        <requireEncryption>true</requireEncryption>
+        <enableReadOnly>true</enableReadOnly>
+        <defaultExpiryDays>7</defaultExpiryDays>
+        <applicableExtensions>docx,xlsx</applicableExtensions>
+        <requiredControls>
+            <control>encryption_aes256</control>
+            <control>internal_only</control>
+            <control>audit_logging</control>
+            <control>access_tracking</control>
+        </requiredControls>
+        <description>Sensitive business data - strong controls required</description>
+    </policy>
+
+    <!-- Policy for restricted documents -->
+    <policy>
+        <name>RestrictedDocuments</name>
+        <sensitivityThreshold>85</sensitivityThreshold>
+        <classification>RESTRICTED</classification>
+        <allowExternalSharing>false</allowExternalSharing>
+        <requireEncryption>true</requireEncryption>
+        <enableReadOnly>true</enableReadOnly>
+        <defaultExpiryDays>1</defaultExpiryDays>
+        <applicableExtensions>docx,xlsx,pdf</applicableExtensions>
+        <requiredControls>
+            <control>encryption_aes256</control>
+            <control>internal_only</control>
+            <control>audit_logging</control>
+            <control>access_tracking</control>
+            <control>dlp_enabled</control>
+            <control>watermarking</control>
+        </requiredControls>
+        <description>Highly sensitive data - maximum security controls</description>
+    </policy>
+
+    <!-- File type specific policies -->
+    <fileTypePolicies>
+        <fileType>
+            <extension>exe</extension>
+            <classification>RESTRICTED</classification>
+            <description>Executable files always treated as restricted</description>
+            <allowSharing>false</allowSharing>
+        </fileType>
+        
+        <fileType>
+            <extension>dll</extension>
+            <classification>RESTRICTED</classification>
+            <description>DLL files always treated as restricted</description>
+            <allowSharing>false</allowSharing>
+        </fileType>
+
+        <fileType>
+            <extension>sql</extension>
+            <classification>CONFIDENTIAL</classification>
+            <description>SQL files contain database structure - confidential minimum</description>
+            <requireEncryption>true</requireEncryption>
+        </fileType>
+
+        <fileType>
+            <extension>csv</extension>
+            <classification>INTERNAL</classification>
+            <description>CSV files often contain structured data</description>
+        </fileType>
+    </fileTypePolicies>
+
+    <!-- Sharing context policies -->
+    <sharingContextPolicies>
+        <context>
+            <name>ExternalSharing</name>
+            <minClassification>CONFIDENTIAL</minClassification>
+            <requireEncryption>true</requireEncryption>
+            <maxExpiryDays>7</maxExpiryDays>
+            <description>External sharing requires stronger controls</description>
+        </context>
+
+        <context>
+            <name>InternalSharing</name>
+            <minClassification>INTERNAL</minClassification>
+            <requireEncryption>false</requireEncryption>
+            <maxExpiryDays>30</maxExpiryDays>
+            <description>Internal sharing allows more flexibility</description>
+        </context>
+
+        <context>
+            <name>PublicSharing</name>
+            <minClassification>PUBLIC</minClassification>
+            <requireEncryption>false</requireEncryption>
+            <maxExpiryDays>-1</maxExpiryDays>
+            <description>Public sharing only for non-sensitive content</description>
+        </context>
+    </sharingContextPolicies>
+</policies>
